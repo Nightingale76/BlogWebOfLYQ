@@ -1,65 +1,65 @@
 import Image from "next/image";
+import Link from "next/link";
+import { getAllPosts } from "@/lib/posts";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getAllPosts();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen bg-stone-50 px-6 py-12 text-zinc-950">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-16">
+        <header className="grid gap-10 border-b border-zinc-200 pb-12 md:grid-cols-[1fr_220px] md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-sm font-medium uppercase tracking-[0.16em] text-teal-700">
+              Personal Blog
+            </p>
+            <h1 className="mt-5 text-5xl font-semibold tracking-tight sm:text-6xl">
+              你好，我在这里写文章。
+            </h1>
+            <p className="mt-6 text-lg leading-8 text-zinc-600">
+              这里会存放我的 Markdown 笔记、项目记录和一些长期想整理的想法。
+            </p>
+          </div>
+
+          <Image
+            className="h-44 w-44 rounded-full object-cover ring-1 ring-zinc-200 md:justify-self-end"
+            src="/portrait.jpg"
+            alt="Portrait"
+            width={176}
+            height={176}
+            priority
+          />
+        </header>
+
+        <section className="grid gap-8 md:grid-cols-[12rem_1fr]">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.16em] text-zinc-500">
+              Latest
+            </p>
+            <Link className="mt-4 inline-block font-medium text-teal-700 hover:text-teal-900" href="/blog">
+              查看全部文章
+            </Link>
+          </div>
+
+          <div className="flex flex-col divide-y divide-zinc-200 border-y border-zinc-200">
+            {posts.map((post) => (
+              <Link
+                className="group grid gap-2 py-6 transition-colors hover:bg-white sm:grid-cols-[9rem_1fr]"
+                href={`/blog/${post.slug}`}
+                key={post.slug}
+              >
+                <time className="text-sm text-zinc-500">{post.date}</time>
+                <div>
+                  <h2 className="text-xl font-semibold group-hover:text-teal-700">
+                    {post.title}
+                  </h2>
+                  <p className="mt-2 leading-7 text-zinc-600">{post.description}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
